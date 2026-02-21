@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Welcome to HealthPredict</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: url('https://www.pexels.com/photo/men-s-white-dress-shirt-356040/') no-repeat center center fixed;
+            background-size: cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+
+        .overlay {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 40px;
+            border-radius: 10px;
+            text-align: center;
+            width: 90%;
+            max-width: 700px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            white-space: nowrap;
+            margin-bottom: 15px;
+        }
+
+        p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        .buttons a {
+            text-decoration: none;
+            color: white;
+            background-color: #28a745;
+            padding: 10px 20px;
+            margin: 0 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s ease;
+            display: inline-block;
+        }
+
+        .buttons a:hover {
+            background-color: #218838;
+        }
+
+        .buttons a.login {
+            background-color: #007bff;
+        }
+
+        .buttons a.login:hover {
+            background-color: #0069d9;
+        }
+
+        .buttons a.register {
+            background-color: #ffc107;
+            color: black;
+        }
+
+        .buttons a.register:hover {
+            background-color: #e0a800;
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay">
+        <h1>Welcome to HealthPredict</h1>
+        <p>Your smart assistant for predicting patient no-shows</p>
+        <div class="buttons">
+            <a href="{{ url_for('login') }}" class="login">Login</a>
+            <a href="{{ url_for('register') }}" class="register">Register</a>
+            {% if current_user.is_authenticated %}
+            <a href="{{ url_for('predict') }}">Go to Predictor</a>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

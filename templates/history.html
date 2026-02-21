@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Prediction History</title>
+    <style>
+        body { font-family: Arial; background: #f0f0f0; padding: 30px; }
+        .container { background: white; padding: 20px; border-radius: 5px; max-width: 600px; margin: auto; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: center; }
+        th { background: #eee; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>My Prediction History</h2>
+    <table>
+        <tr>
+            <th>Timestamp</th>
+            <th>Result</th>
+            <th>Confidence (%)</th>
+        </tr>
+        {% for p in predictions %}
+        <tr>
+            <td>{{ p.timestamp }}</td>
+            <td>{{ p.result }}</td>
+            <td>{{ p.confidence }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <p><a href="{{ url_for('predict') }}">Back to Predict</a> | <a href="{{ url_for('logout') }}">Logout</a></p>
+</div>
+</body>
+</html>
